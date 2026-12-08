@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrooge"
+dynamic = ["version"]
+# we require 3.14 for IMAP4.idle()
+requires-python = ">=3.14"
+
+dependencies = [
+	"psycopg",
+	"mt-940",
+	"argparse",
+	"pydantic",
+	"anyio",
+	"sqlmodel",
+	"sqlalchemy"
+]
+
+[project.optional-dependencies]
+dev = [
+	"ruff",
+	"ty",
+]
+
+[project.scripts]
+scrooge_dump = "scrooge.dump:main"
+scrooged = "scrooge.daemon:main"
+
+#[tool.setuptools.packages.find]
+#include = ["", ""]
