@@ -25,16 +25,16 @@ class DirectoryConnection(ImporterConnection):
         while True:
             if len(files := await self.__files()):
                 for f in files:
-                    # TODO: actually write this
-                    # yield await f.read_bytes()
-                    pass
+                    # TODO: actually move files around
+                    yield await f.read_bytes()
+                    # pass
             await asyncio.sleep(10)
 
 class DirectoryImporter(StatementImporter):
     def __init__(self, **paths: Unpack[DirectoryProps]):
         self.paths = paths
 
-    async def __aenter__(self):
+    async def __aenter__(self) -> DirectoryConnection:
         return DirectoryConnection(self.paths)
 
     async def __aexit__(self, *args, **kwargs):

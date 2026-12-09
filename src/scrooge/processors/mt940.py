@@ -1,10 +1,11 @@
 import json
+import os
 from collections import defaultdict
-from typing import Any, no_type_check
+from typing import Any, no_type_check, IO
 
 import mt940
 
-from scrooge.models import Account, Statement, Statements, Transaction
+from scrooge.models import Statement, Statements, Transaction
 from scrooge.proctypes import StatementProcessor
 
 UNICREDIT_F86_CODES = {
@@ -68,11 +69,9 @@ def reparse_transaction(t: mt940.models.Transaction):
         code=t.data.get('custom', {}).get('code', None),
         type=t.data.get('custom', {}).get('type', None),
         payment_reason=t.data.get('custom', {}).get('payment_reason', None),
-        counterparty=Account(
-            bic=t.data.get('custom', {}).get('counterparty_bic', None),
-            iban=t.data.get('custom', {}).get('counterparty_iban', None),
-            name=t.data.get('custom', {}).get('counterparty_name', None),
-        ),
+        counterparty_bic=t.data.get('custom', {}).get('counterparty_bic', None),
+        counterparty_iban=t.data.get('custom', {}).get('counterparty_iban', None),
+        counterparty_name=t.data.get('custom', {}).get('counterparty_name', None),
     )
 
 def reparse_statement(s: mt940.models.Transactions):
@@ -91,7 +90,7 @@ def reparse_statement(s: mt940.models.Transactions):
     )
 
 class MT940Processor(StatementProcessor):
-    def parse(self, obj: Any):
+    def parse(self, obj: str | bytes | os.PathLike[str] | int | IO[str] | IO[bytes]) -> Statements:
         tags = []
         processors = {"post_transaction_details": [unicredit_field86]}
 

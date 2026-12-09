@@ -1,3 +1,3 @@
-__all__ = ["PostgresExporter"]
+__all__ = ["SQLExporter"]
 
-from scrooge.exporters.postgres import PostgresExporter
+from scrooge.exporters.sql import SQLExporter

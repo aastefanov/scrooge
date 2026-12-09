@@ -9,19 +9,25 @@ dynamic = ["version"]
 requires-python = ">=3.14"
 
 dependencies = [
-	"psycopg",
 	"mt-940",
 	"argparse",
 	"pydantic",
 	"anyio",
 	"sqlmodel",
-	"sqlalchemy"
+	"asyncpg",
+	"sqlalchemy[asyncio]"
 ]
 
 [project.optional-dependencies]
 dev = [
 	"ruff",
 	"ty",
+]
+pgsql = [
+	"asyncpg"
+]
+sqlite = [
+	"aiosqlite"
 ]
 
 [project.scripts]
