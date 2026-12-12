@@ -1,16 +1,15 @@
 import datetime
 from decimal import Decimal
 
-import pydantic
 import sqlmodel
-from sqlalchemy import ForeignKeyConstraint, Column, VARCHAR, null, DECIMAL
+from sqlalchemy import DECIMAL, VARCHAR, Column, ForeignKeyConstraint, null
 from sqlmodel._compat import SQLModelConfig
 
 
 class Transaction(sqlmodel.SQLModel, table=True):
     __table_args__ = (
         ForeignKeyConstraint(
-            ['account_identification','transaction_reference','statement_number', 'sequence_number'],
+            ('account_identification','transaction_reference','statement_number', 'sequence_number'),
             ['statement.account_identification', 'statement.transaction_reference', 'statement.statement_number', 'statement.sequence_number'],
         ),
     )

@@ -13,7 +13,6 @@ class SQLConnection(ExporterConnection):
             conn
         )
 
-
     async def write(self, statements: Statements) -> bool:
         async with self.maker() as session, session.begin():
             session.add_all(statements)
